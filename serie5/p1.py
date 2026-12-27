@@ -71,5 +71,20 @@ notes = notes.rename(columns={'year': 'annee'})
 noms = pd.read_csv('C:\\Users\\yoyoy\\Desktop\\py\\serie5\\Noms.csv', sep='\t')
 #print(noms)
 
-result = pd .merge(noms,notes,on=['num_etudiant','annee'], how='left')
-print(result)
+notes = pd.merge(notes,noms,on=['num_etudiant','annee'], how='left')
+#print(notes)
+
+#print(notes.sort_values(by='annee'))
+
+montions = []
+for i in notes.index:
+    note_info = float(str(notes['note_info'][i]).replace(',', '.'))
+    note_stat = float(str(notes['note_stat'][i]).replace(',', '.'))
+    moy = (note_info + note_stat)/2
+    if moy >= 10:
+        montions.append(True)
+    else:
+        montions.append(False)
+notes['Montions'] = montions
+#print(notes)
+
