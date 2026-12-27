@@ -87,4 +87,36 @@ for i in notes.index:
         montions.append(False)
 notes['Montions'] = montions
 #print(notes)
+gp_by_annee = []
+for annee, groupe in notes.groupby('annee')[['note_stat', 'note_info']]:
 
+    for col in ['note_stat', 'note_info']:
+
+        valeurs = []
+        for i in groupe.index:
+            v = float(str(groupe[col][i]).replace(',', '.'))
+            valeurs.append(v)
+
+        n = len(valeurs)
+        moy = sum(valeurs) / n
+        ecart = (sum((x-moy)**2 for x in valeurs)/(n))**0.5
+        gp_by_annee.append([annee, col, moy, ecart, n])
+        
+#print(gp_by_annee)
+
+gp_by_annee_genre = []
+for (annee, Genre), groupe in notes.groupby(['annee','Genre'])[['note_stat', 'note_info']]:
+
+    for col in ['note_stat', 'note_info']:
+
+        valeurs = []
+        for i in groupe.index:
+            v = float(str(groupe[col][i]).replace(',', '.'))
+            valeurs.append(v)
+
+        n = len(valeurs)
+        moy = sum(valeurs) / n
+        ecart = (sum((x-moy)**2 for x in valeurs)/(n))**0.5
+        gp_by_annee_genre.append([annee, Genre, col, moy, ecart, n])
+                
+print(gp_by_annee_genre)
